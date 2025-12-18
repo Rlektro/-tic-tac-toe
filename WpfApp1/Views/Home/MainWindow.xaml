@@ -1,15 +1,28 @@
-﻿<Window x:Class="WpfApp1.Views.Home.MainWindow"
+﻿<mah:MetroWindow x:Class="WpfApp1.Views.Home.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1.Views.Home"
         xmlns:Views="clr-namespace:WpfApp1.Views"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
         mc:Ignorable="d"
-        Title="MainWindow" WindowStyle="ToolWindow" Height="450" Width="800">
+        WindowTitleBrush="{DynamicResource AccentBaseColorBrush}"
+        BorderBrush="{DynamicResource AccentBaseColorBrush}"
+        WindowStartupLocation="CenterScreen"
+        Title="tic-tac-toe" Height="450" Width="800"
+        Style="{StaticResource MaterialDesignWindow}"
+        TextElement.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
+        Background="{DynamicResource MaterialDesign.Brush.Background}"
+
+        >
 
     <Grid>
-        
-        <Views:Connection/>
+        <StackPanel>
+            <Views:Connection/>
+            <Button Style="{StaticResource MahApps.Styles.Button.Square.Accent}">Da</Button>
+            <Button Style="{StaticResource MahApps.Styles.Button.Square.Accent}" Background="{DynamicResource MaterialDesign.Brush.Primary}">Da</Button>
+        </StackPanel>
     </Grid>
-</Window>
+</mah:MetroWindow>
