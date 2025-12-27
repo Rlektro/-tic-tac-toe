@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1.Views.Home"
-        xmlns:Views="clr-namespace:WpfApp1.Views"
+        xmlns:Connection="clr-namespace:WpfApp1.Views.Connection"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
@@ -22,7 +22,7 @@
 
     <Grid>
         <StackPanel Orientation="Vertical">
-            <Views:Connection Margin="10"/>
+            <Connection:ConnectionControl Margin="10" HorizontalAlignment="Center"/>
             <Grid HorizontalAlignment="Center">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
@@ -124,7 +124,7 @@
                     </Label>
                 </Border>
                 <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,3,0,0" Grid.Row="2" Grid.Column="2" >
-                    <Label x:Name="l9" Width="150" Height="150" FontSize="100" Content="X" HorizontalContentAlignment="Center">
+                    <Label x:Name="l9" Width="150" Height="150" FontSize="100" Content="" HorizontalContentAlignment="Center">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="MouseUp">
                                 <i:InvokeCommandAction

@@ -13,16 +13,17 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace WpfApp1.Views
+namespace WpfApp1.Views.Connection
 {
     /// <summary>
-    /// Логика взаимодействия для Connection.xaml
+    /// Логика взаимодействия для ConnectionControl.xaml
     /// </summary>
-    public partial class Connection : UserControl
+    public partial class ConnectionControl : UserControl
     {
-        public Connection()
+        public ConnectionControl()
         {
             InitializeComponent();
+            DataContext = new ConnectionViewModel();
         }
     }
 }

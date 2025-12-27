@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace WpfApp1.Views.Home
+namespace WpfApp1.Views.Connection
 {
     internal class ConnectionViewModel : INotifyPropertyChanged
     {
@@ -15,7 +15,9 @@ namespace WpfApp1.Views.Home
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
         }
+        public ConnectionViewModel()
+        {
 
-
+        }
     }
 }
