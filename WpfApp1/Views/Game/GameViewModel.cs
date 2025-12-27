@@ -15,7 +15,33 @@ namespace WpfApp1.Views.Game
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
         }
+        private bool myTurn;
+        public bool MyTurn
+        {
+            get { return myTurn; }
+            set { myTurn = value; OnPropertyChanged("TextCountWords"); }
+        }
+        public GameViewModel()
+        {
+            myTurn = true;
 
+        }
+        private RelayCommand? selectSpace;
 
+        public RelayCommand SelectSpace
+        {
+            get
+            {
+                return selectSpace ??
+                    (selectSpace = new RelayCommand(obj =>
+                    {
+                        System.Windows.Controls.Label? label = obj as System.Windows.Controls.Label;
+                        if (label != null)
+                        {
+                            label.Content = "X";
+                        }
+                    }));
+            }
+        }
     }
 }

@@ -23,12 +23,12 @@
                                     Порт:
                                 </Label>
                                 <materialDesign:NumericUpDown
-                    Width="100"
-                    Minimum="49152"
-                    Maximum="65535"
-                    />
+                                Width="100"
+                                Minimum="49152"
+                                Maximum="65535"
+                                />
                             </StackPanel>
-                            <Button HorizontalAlignment="Center" Margin="7" >Connect</Button>
+                            <Button HorizontalAlignment="Center" Margin="10" >Connect</Button>
                         </StackPanel>
                     </Grid>
                 </TabItem>
@@ -53,7 +53,7 @@
                     FontSize="14"
                     />
                         </StackPanel>
-                        <Button HorizontalAlignment="Center" Margin="7" >Create</Button>
+                        <Button HorizontalAlignment="Center" Margin="10" >Create</Button>
                     </StackPanel>
                 </TabItem>
             </TabControl>
