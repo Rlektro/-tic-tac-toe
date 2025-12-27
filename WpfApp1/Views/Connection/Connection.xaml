@@ -9,18 +9,57 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <StackPanel HorizontalAlignment="Center">
-            <StackPanel Orientation="Horizontal">
-                <Label VerticalAlignment="Center">
-                    Порт:
-                </Label>
-                <materialDesign:NumericUpDown
-                Width="100"
-                Minimum="49152"
-                Maximum="65535"
-                />  
-            </StackPanel>
-            <Button HorizontalAlignment="Center" Margin="20" >Connect</Button>
-            
+            <materialDesign:Card>
+                <TabControl
+                    Width="300"
+                    materialDesign:ColorZoneAssist.Mode="PrimaryDark"
+                    Style="{StaticResource MaterialDesignFilledTabControl}"
+                   >
+                    <TabItem
+                      Header="Подключиться">
+                        <Grid>
+                            <StackPanel HorizontalAlignment="Center">
+
+                                <StackPanel Orientation="Horizontal" Margin="5">
+                                    <Label VerticalAlignment="Center">
+                                        Порт:
+                                    </Label>
+                                    <materialDesign:NumericUpDown
+                                Width="100"
+                                Minimum="49152"
+                                Maximum="65535"
+                                />
+                                </StackPanel>
+                                <Button HorizontalAlignment="Center" Margin="7" >Connect</Button>
+                            </StackPanel>
+                        </Grid>
+                    </TabItem>
+                    <TabItem
+                      Header="Создать лобби">
+                        <StackPanel HorizontalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Margin="5">
+                                <Label VerticalAlignment="Center">
+                                    ip:
+                                </Label>
+                                <TextBox
+                                Width="120"
+                                MaxLength="15"
+                                />
+                                <Label VerticalAlignment="Center">
+                                    Порт:
+                                </Label>
+                                <materialDesign:NumericUpDown
+                                Width="30"
+                                Minimum="49152"
+                                Maximum="65535"
+                                FontSize="14"
+                                />
+                            </StackPanel>
+                            <Button HorizontalAlignment="Center" Margin="7" >Create</Button>
+                        </StackPanel>
+                    </TabItem>
+                </TabControl>
+            </materialDesign:Card>
         </StackPanel>
     </Grid>
 </UserControl>

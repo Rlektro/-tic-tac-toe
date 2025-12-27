@@ -7,11 +7,13 @@
         xmlns:Views="clr-namespace:WpfApp1.Views"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         mc:Ignorable="d"
-        WindowTitleBrush="{DynamicResource AccentBaseColorBrush}"
-        BorderBrush="{DynamicResource AccentBaseColorBrush}"
+        WindowTitleBrush="{DynamicResource WindowTitleColorBrush}"
+        BorderBrush="{DynamicResource WindowTitleColorBrush}"
         WindowStartupLocation="CenterScreen"
-        Title="tic-tac-toe" Height="450" Width="800"
+        ResizeMode="NoResize"
+        Title="tic-tac-toe" Height="700" Width="600"
         Style="{StaticResource MaterialDesignWindow}"
         TextElement.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
         Background="{DynamicResource MaterialDesign.Brush.Background}"
@@ -19,10 +21,121 @@
         >
 
     <Grid>
-        <StackPanel>
-            <Views:Connection/>
-            <Button Style="{StaticResource MahApps.Styles.Button.Square.Accent}">Da</Button>
-            <Button Style="{StaticResource MahApps.Styles.Button.Square.Accent}" Background="{DynamicResource MaterialDesign.Brush.Primary}">Da</Button>
+        <StackPanel Orientation="Vertical">
+            <Views:Connection Margin="10"/>
+            <Grid HorizontalAlignment="Center">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <!-- Клетки поля (пример для одной) -->
+                <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="0,0,3,3" Grid.Row="0" Grid.Column="0" >
+                    <Label x:Name="l1" Width="150" Height="150" FontSize="100" Content="" HorizontalContentAlignment="Center">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseUp">
+                                <i:InvokeCommandAction
+                                    Command="{Binding SelectSpace}"
+                                    CommandParameter="{Binding ElementName=l1}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Label>
+                </Border>
+                <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,0,3,3" Grid.Row="0" Grid.Column="1" >
+                    <Label x:Name="l2" Width="150" Height="150" FontSize="100" Content="" HorizontalContentAlignment="Center">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseUp">
+                                <i:InvokeCommandAction
+                                    Command="{Binding SelectSpace}"
+                                    CommandParameter="{Binding ElementName=l2}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Label>
+                </Border>
+                <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,0,0,3" Grid.Row="0" Grid.Column="2" >
+                    <Label x:Name="l3" Width="150" Height="150" FontSize="100" Content="" HorizontalContentAlignment="Center">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseUp">
+                                <i:InvokeCommandAction
+                                    Command="{Binding SelectSpace}"
+                                    CommandParameter="{Binding ElementName=l3}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Label>
+                </Border>
+                <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="0,3,3,3" Grid.Row="1" Grid.Column="0" >
+                    <Label x:Name="l4" Width="150" Height="150" FontSize="100" Content="" HorizontalContentAlignment="Center">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseUp">
+                                <i:InvokeCommandAction
+                                    Command="{Binding SelectSpace}"
+                                    CommandParameter="{Binding ElementName=l4}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Label>
+                </Border>
+                <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,3,3,3" Grid.Row="1" Grid.Column="1" >
+                    <Label x:Name="l5" Width="150" Height="150" FontSize="100" Content="" HorizontalContentAlignment="Center">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseUp">
+                                <i:InvokeCommandAction
+                                    Command="{Binding SelectSpace}"
+                                    CommandParameter="{Binding ElementName=l5}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Label>
+                </Border>
+                <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,3,0,3" Grid.Row="1" Grid.Column="2" >
+                    <Label x:Name="l6" Width="150" Height="150" FontSize="100" Content="" HorizontalContentAlignment="Center">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseUp">
+                                <i:InvokeCommandAction
+                                    Command="{Binding SelectSpace}"
+                                    CommandParameter="{Binding ElementName=l6}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Label>
+                </Border>
+                <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="0,3,3,0" Grid.Row="2" Grid.Column="0" >
+                    <Label x:Name="l7" Width="150" Height="150" FontSize="100" Content="" HorizontalContentAlignment="Center">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseUp">
+                                <i:InvokeCommandAction
+                                    Command="{Binding SelectSpace}"
+                                    CommandParameter="{Binding ElementName=l7}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Label>
+                </Border>
+                <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,3,3,0" Grid.Row="2" Grid.Column="1" >
+                    <Label x:Name="l8" Width="150" Height="150" FontSize="100" Content="" HorizontalContentAlignment="Center">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseUp">
+                                <i:InvokeCommandAction
+                                    Command="{Binding SelectSpace}"
+                                    CommandParameter="{Binding ElementName=l8}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers> 
+                    </Label>
+                </Border>
+                <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,3,0,0" Grid.Row="2" Grid.Column="2" >
+                    <Label x:Name="l9" Width="150" Height="150" FontSize="100" Content="X" HorizontalContentAlignment="Center">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseUp">
+                                <i:InvokeCommandAction
+                                    Command="{Binding SelectSpace}"
+                                    CommandParameter="{Binding ElementName=l9}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Label>
+                </Border>
+                <!-- ... остальные 8 клеток ... -->
+            </Grid>
         </StackPanel>
     </Grid>
 </mah:MetroWindow>

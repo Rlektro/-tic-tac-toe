@@ -13,17 +13,18 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace WpfApp1.Views
+namespace WpfApp1.Views.Game
 {
     /// <summary>
-    /// Логика взаимодействия для UserControl1.xaml
+    /// Логика взаимодействия для GameControl.xaml
     /// </summary>
-    public partial class Game : UserControl
+    public partial class GameControl : UserControl
     {
-        public Game()
+        public GameControl()
         {
             InitializeComponent();
             DataContext = new GameViewModel();
+
         }
     }
 }

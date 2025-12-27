@@ -26,14 +26,19 @@ namespace WpfApp1
             this.canExecute = canExecute;
         }
 
-        public bool CanExecute(object parameter)
+        public bool CanExecute(object? parameter)
         {
-            return this.canExecute == null || this.canExecute(parameter);
+            if (parameter!=null)
+            {
+                return this.canExecute == null || this.canExecute(parameter);
+            }
+            return true;
         }
 
-        public void Execute(object parameter)
-        {
-            this.execute(parameter);
+        public void Execute(object? parameter)
+        {   
+            if (parameter!=null) 
+            this.execute?.Invoke(parameter);
         }
-    }
+    } 
 }
