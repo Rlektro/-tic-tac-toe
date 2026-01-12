@@ -19,6 +19,7 @@ namespace WpfApp1.Views
         public BindableTwoDArray<string> Board => _game._board;
         public GameViewModel()
         {
+
         }
 
     }

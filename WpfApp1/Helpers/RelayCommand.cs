@@ -11,8 +11,8 @@ namespace WpfApp1.Helpers
 {
     internal class RelayCommand : ICommand
     {
-        private Action<object>? execute;
-        private Func<object, bool>? canExecute; 
+        private Action<object?>? execute;
+        private Func<object?, bool>? canExecute; 
 
         public event EventHandler? CanExecuteChanged
         {
@@ -20,7 +20,7 @@ namespace WpfApp1.Helpers
             remove { CommandManager.RequerySuggested -= value; }
         }
 
-        public RelayCommand(Action<object>? execute, Func<object, bool>? canExecute = null)
+        public RelayCommand(Action<object?>? execute, Func<object?, bool>? canExecute = null)
         {
             this.execute = execute;
             this.canExecute = canExecute;
@@ -28,16 +28,11 @@ namespace WpfApp1.Helpers
 
         public bool CanExecute(object? parameter)
         {
-            if (parameter!=null)
-            {
-                return this.canExecute == null || this.canExecute(parameter);
-            }
-            return true;
+            return this.canExecute == null || this.canExecute(parameter);
         }
 
         public void Execute(object? parameter)
         {   
-            if (parameter!=null) 
             this.execute?.Invoke(parameter);
         }
     } 

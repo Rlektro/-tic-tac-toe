@@ -20,6 +20,7 @@ namespace WpfApp1
         protected override void OnStartup(StartupEventArgs e)
         {
             _navigationStore.CurrentViewModel = new ConnectionViewModel();
+
             MainWindow = new MainWindow()
             {
                 DataContext = new MainViewModel(_navigationStore)
@@ -27,6 +28,7 @@ namespace WpfApp1
             MainWindow.Show();
             base.OnStartup(e);
         }
+        
     }
 
 }

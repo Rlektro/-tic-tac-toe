@@ -30,7 +30,7 @@ namespace WpfApp1.Views.Home
 		public MainViewModel(NavigationStore navigationStore)
         {
 			_navigationStore = navigationStore;
-            IsOpenDialog = true;
+            IsOpenDialog = false;
         }
     }
 }

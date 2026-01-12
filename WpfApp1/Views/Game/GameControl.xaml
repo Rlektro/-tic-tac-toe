@@ -20,7 +20,7 @@
         </Grid.ColumnDefinitions>
         <TextBlock Text="{Binding Text,UpdateSourceTrigger =PropertyChanged}"/>
         <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="0,0,3,3" Grid.Row="0" Grid.Column="0" >
-            <Label x:Name="l1" Width="150" Height="150" FontSize="100" Content="{Binding Turns[0-0],UpdateSourceTrigger =PropertyChanged}"  HorizontalContentAlignment="Center">
+            <Label x:Name="l1" Width="150" Height="150" FontSize="100" Content="{Binding Board[0-0],UpdateSourceTrigger =PropertyChanged}"  HorizontalContentAlignment="Center">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseUp">
                         <i:InvokeCommandAction
@@ -31,7 +31,7 @@
             </Label>
         </Border>
         <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,0,3,3" Grid.Row="0" Grid.Column="1" >
-            <Label x:Name="l2" Width="150" Height="150" FontSize="100" Content="{Binding Turns[0-1],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
+            <Label x:Name="l2" Width="150" Height="150" FontSize="100" Content="{Binding Board[0-1],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseUp">
                         <i:InvokeCommandAction
@@ -42,7 +42,7 @@
             </Label>
         </Border>
         <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,0,0,3" Grid.Row="0" Grid.Column="2" >
-            <Label x:Name="l3" Width="150" Height="150" FontSize="100" Content="{Binding Turns[0-2],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
+            <Label x:Name="l3" Width="150" Height="150" FontSize="100" Content="{Binding Board[0-2],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseUp">
                         <i:InvokeCommandAction
@@ -53,7 +53,7 @@
             </Label>
         </Border>
         <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="0,3,3,3" Grid.Row="1" Grid.Column="0" >
-            <Label x:Name="l4" Width="150" Height="150" FontSize="100" Content="{Binding Turns[1-0],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
+            <Label x:Name="l4" Width="150" Height="150" FontSize="100" Content="{Binding Board[1-0],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseUp">
                         <i:InvokeCommandAction
@@ -64,7 +64,7 @@
             </Label>
         </Border>
         <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,3,3,3" Grid.Row="1" Grid.Column="1" >
-            <Label x:Name="l5" Width="150" Height="150" FontSize="100" Content="{Binding Turns[1-1],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
+            <Label x:Name="l5" Width="150" Height="150" FontSize="100" Content="{Binding Board[1-1],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseUp">
                         <i:InvokeCommandAction
@@ -75,7 +75,7 @@
             </Label>
         </Border>
         <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,3,0,3" Grid.Row="1" Grid.Column="2" >
-            <Label x:Name="l6" Width="150" Height="150" FontSize="100" Content="{Binding Turns[1-2],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
+            <Label x:Name="l6" Width="150" Height="150" FontSize="100" Content="{Binding Board[1-2],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseUp">
                         <i:InvokeCommandAction
@@ -86,7 +86,7 @@
             </Label>
         </Border>
         <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="0,3,3,0" Grid.Row="2" Grid.Column="0" >
-            <Label x:Name="l7" Width="150" Height="150" FontSize="100" Content="{Binding Turns[2-0],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
+            <Label x:Name="l7" Width="150" Height="150" FontSize="100" Content="{Binding Board[2-0],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseUp">
                         <i:InvokeCommandAction
@@ -97,7 +97,7 @@
             </Label>
         </Border>
         <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,3,3,0" Grid.Row="2" Grid.Column="1" >
-            <Label x:Name="l8" Width="150" Height="150" FontSize="100" Content="{Binding Turns[2-1],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
+            <Label x:Name="l8" Width="150" Height="150" FontSize="100" Content="{Binding Board[2-1],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseUp">
                         <i:InvokeCommandAction
@@ -108,7 +108,7 @@
             </Label>
         </Border>
         <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="3,3,0,0" Grid.Row="2" Grid.Column="2" >
-            <Label x:Name="l9" Width="150" Height="150" FontSize="100" Content="{Binding Turns[2-2],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
+            <Label x:Name="l9" Width="150" Height="150" FontSize="100" Content="{Binding Board[2-2],UpdateSourceTrigger =PropertyChanged}" HorizontalContentAlignment="Center">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseUp">
                         <i:InvokeCommandAction
