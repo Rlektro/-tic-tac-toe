@@ -7,7 +7,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Data;
-using WpfApp1.Models;
 
 namespace WpfApp1.Views.Game
 {
