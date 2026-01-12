@@ -21,17 +21,6 @@ namespace WpfApp1.Views.Home
         public MainWindow()
         {
             InitializeComponent();
-            DataContext = new AppViewModel();
-            //var paletteHelper = new PaletteHelper();
-            //Theme theme = paletteHelper.GetTheme();
-            //Color primaryColor = Colors.Blue;
-            //theme.SetPrimaryColor(primaryColor);
-
-            //Color secondaryColor = Colors.Lime;
-            //theme.SetSecondaryColor(secondaryColor);
-
-            //theme.SetDarkTheme();
-            //paletteHelper.SetTheme(theme);
         }
 
     }

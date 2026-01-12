@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Data;
 
-namespace WpfApp1.Models
+namespace WpfApp1.Helpers
 {
     // Source - https://stackoverflow.com/a
     // Posted by AzzamAziz, modified by community. See post 'Timeline' for change history

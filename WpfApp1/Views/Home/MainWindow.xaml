@@ -4,8 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1.Views.Home"
-        xmlns:Connection="clr-namespace:WpfApp1.Views.Connection"
-        xmlns:Game="clr-namespace:WpfApp1.Views.Game"
+        xmlns:Views="clr-namespace:WpfApp1.Views"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
@@ -14,17 +13,27 @@
         BorderBrush="{DynamicResource WindowTitleColorBrush}"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
-        Title="tic-tac-toe" Height="700" Width="600"
+        Title="tic-tac-toe" Height="600" Width="600"
         Style="{StaticResource MaterialDesignWindow}"
         TextElement.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
         Background="{DynamicResource MaterialDesign.Brush.Background}"
-
         >
-
     <Grid>
-        <StackPanel Orientation="Vertical">
-            <Connection:ConnectionControl Margin="10" HorizontalAlignment="Center"/>
-            <Game:GameControl HorizontalAlignment="Center"/>
-        </StackPanel>
+        <Grid.Resources>
+            <DataTemplate DataType="{x:Type Views:ConnectionViewModel}">
+                <Views:ConnectionControl/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type Views:ResultViewModel}">
+                <Views:ResultControl/>
+            </DataTemplate>
+        </Grid.Resources>
+        <Views:GameControl HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <materialDesign:DialogHost
+        IsOpen="{Binding IsOpenDialog,UpdateSourceTrigger=PropertyChanged}"
+        >
+            <materialDesign:DialogHost.DialogContent >
+                <ContentControl Content="{Binding CurrentViewModel}"/>
+            </materialDesign:DialogHost.DialogContent>
+        </materialDesign:DialogHost>
     </Grid>
 </mah:MetroWindow>

@@ -1,0 +1,36 @@
+﻿using MaterialDesignThemes.Wpf;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading.Tasks;
+using WpfApp1.Stores;
+
+namespace WpfApp1.Views.Home
+{
+    class MainViewModel : ViewModelBase
+    {
+		private bool isOpenDialog;
+		public bool IsOpenDialog
+        {
+			get
+			{
+				return isOpenDialog;
+			}
+			set
+			{
+                isOpenDialog = value;
+				OnPropertyChanged(nameof(isOpenDialog));
+			}
+		}
+		private NavigationStore _navigationStore;
+		public ViewModelBase? CurrentViewModel => _navigationStore.CurrentViewModel;
+		public MainViewModel(NavigationStore navigationStore)
+        {
+			_navigationStore = navigationStore;
+            IsOpenDialog = true;
+        }
+    }
+}

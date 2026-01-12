@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace WpfApp1.Views.Game
+namespace WpfApp1.Views
 {
     /// <summary>
     /// Логика взаимодействия для GameControl.xaml

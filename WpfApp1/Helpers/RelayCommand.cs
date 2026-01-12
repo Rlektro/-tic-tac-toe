@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
-namespace WpfApp1
+namespace WpfApp1.Helpers
 {
     internal class RelayCommand : ICommand
     {

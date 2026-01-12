@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace WpfApp1.Views.Connection
+namespace WpfApp1.Views
 {
     /// <summary>
     /// Логика взаимодействия для ConnectionControl.xaml
@@ -23,7 +23,6 @@ namespace WpfApp1.Views.Connection
         public ConnectionControl()
         {
             InitializeComponent();
-            DataContext = new ConnectionViewModel();
         }
     }
 }

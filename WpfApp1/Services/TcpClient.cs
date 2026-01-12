@@ -5,7 +5,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace WpfApp1.Models
+namespace WpfApp1.Services
 {
     class TcpClient
     {
