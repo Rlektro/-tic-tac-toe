@@ -6,6 +6,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using WpfApp1.Helpers;
 
 namespace WpfApp1.Views
 {
@@ -13,17 +14,17 @@ namespace WpfApp1.Views
     {
         #region Props
         
-        private bool isEnabled;
-		public bool IsEnabled
-		{
+        private bool isProcessing;
+		public bool IsProcessing
+        {
 			get
 			{
-				return isEnabled;
+				return isProcessing;
 			}
 			set
 			{
-				isEnabled = value;
-				OnPropertyChanged(nameof(IsEnabled));
+                isProcessing = value;
+				OnPropertyChanged(nameof(IsProcessing));
 			}
 		}
 
@@ -69,7 +70,17 @@ namespace WpfApp1.Views
 		}
         #endregion Props
 
-        /* TODO: private RelayCommand? connectCommand;
+        public event Action? OnStart;
+
+        public ConnectionViewModel()
+        {
+            isProcessing = false;
+            inPort = 49152;
+            address = "";
+            outPort = 49152;
+        }
+        #region Commands
+        private RelayCommand? connectCommand;
 
 		public RelayCommand ConnectCommand
 		{
@@ -78,15 +89,42 @@ namespace WpfApp1.Views
 				return connectCommand ??
 					(connectCommand = new RelayCommand(obj =>
 					{
-					}));
+                        IsProcessing = true;
+                        InPort = 49159;
+                        IsProcessing = false;
+
+                    }, (obj)=>TcpHelper.IsValidPort(InPort) ));
 			}
-		}*/
-        public ConnectionViewModel()
+		}
+        private RelayCommand? createCommand;
+
+        public RelayCommand CreateCommand
         {
-            isEnabled = true;
-            inPort = 49152;
-            address = "";
-            outPort = 49152;
+            get
+            {
+                return createCommand ??
+                    (createCommand = new RelayCommand(obj =>
+                    {
+                        IsProcessing = true;
+                        OutPort = 49159;
+                        IsProcessing = false;
+
+                    }, (obj) => TcpHelper.IsValidPort(OutPort) && TcpHelper.IsValidIPv4(Address)));
+            }
         }
+        private RelayCommand? startCommand;
+
+        public RelayCommand StartCommand
+        {
+            get
+            {
+                return startCommand ??
+                    (startCommand = new RelayCommand(obj =>
+                    {
+						OnStart?.Invoke();
+                    }));
+            }
+        }
+        #endregion Commands
     }
 }

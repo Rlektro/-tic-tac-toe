@@ -9,7 +9,6 @@
     <Grid>
         <materialDesign:Card>
             <TabControl
-        Width="300"
         materialDesign:ColorZoneAssist.Mode="PrimaryDark"
         Style="{StaticResource MaterialDesignFilledTabControl}"
         IsEnabled="{Binding IsEnabled,UpdateSourceTrigger=PropertyChanged}"
@@ -35,7 +34,17 @@
                                 Value="{Binding InPort,UpdateSourceTrigger=PropertyChanged}"
                                 />
                             </StackPanel>
-                            <Button Command="{Binding ConnectCommand}" HorizontalAlignment="Center" Margin="10" >Connect</Button>
+                            <Button Command="{Binding ConnectCommand}" HorizontalAlignment="Center" Margin="10" Content="Connect">
+                                <Button.Style>
+                                    <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsProcessing}" Value="True">
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                         </StackPanel>
                     </Grid>
                 </TabItem>
@@ -52,22 +61,53 @@
                                 ip:
                             </Label>
                             <TextBox
-                    Width="120"
-                    MaxLength="15"
-                                Text="{Binding Address,UpdateSourceTrigger=PropertyChanged}"
-                    />
+                            Width="120"
+                            MaxLength="15"
+                            Text="{Binding Address,UpdateSourceTrigger=PropertyChanged}"
+                            />
                             <Label VerticalAlignment="Center">
                                 Порт:
                             </Label>
                             <materialDesign:NumericUpDown
-                    Width="30"
-                    Minimum="49152"
-                    Maximum="65535"
-                    FontSize="14"
-                    Value="{Binding OutPort,UpdateSourceTrigger=PropertyChanged}"
-                    />
+                            Width="30"
+                            Minimum="49152"
+                            Maximum="65535"
+                            FontSize="14"
+                            Value="{Binding OutPort,UpdateSourceTrigger=PropertyChanged}"
+                            />
                         </StackPanel>
-                        <Button HorizontalAlignment="Center" Margin="10" >Create</Button>
+                        <Button Command="{Binding CreateCommand}"  HorizontalAlignment="Center" Margin="10" Content="Create">
+                            <Button.Style>
+                                <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="Button">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsProcessing}" Value="True">
+                                            <Setter Property="IsEnabled" Value="False" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
+                </TabItem>
+                <TabItem>
+                    <TabItem.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="DesktopClassic" VerticalAlignment="Center" />
+                            <Label>Локально</Label>
+                        </StackPanel>
+                    </TabItem.Header>
+                    <StackPanel HorizontalAlignment="Center">
+                        <Button Command="{Binding StartCommand}"  HorizontalAlignment="Center" Margin="10" Content="Start">
+                            <Button.Style>
+                                <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="Button">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsProcessing}" Value="True">
+                                            <Setter Property="IsEnabled" Value="False" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
                     </StackPanel>
                 </TabItem>
             </TabControl>

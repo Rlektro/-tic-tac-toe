@@ -1,10 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace WpfApp1.Services
+namespace WpfApp1.Helpers
 {
     class TcpHelper
     {
@@ -16,6 +18,18 @@ namespace WpfApp1.Services
         public static bool IsValidPort(int port)
         {
             return port >= 1 && port <= 65535;
+        }
+        public static bool IsValidIPv4(string ipAddress)
+        {
+            if (string.IsNullOrWhiteSpace(ipAddress))
+                return false;
+
+            if (IPAddress.TryParse(ipAddress, out var address))
+            {
+                return address.AddressFamily == AddressFamily.InterNetwork;
+            }
+
+            return false;
         }
     }
 }

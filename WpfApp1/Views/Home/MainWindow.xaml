@@ -26,13 +26,16 @@
             <DataTemplate DataType="{x:Type Views:ResultViewModel}">
                 <Views:ResultControl/>
             </DataTemplate>
+            <DataTemplate DataType="{x:Type Views:GameViewModel}">
+                <Views:GameControl/>
+            </DataTemplate>
         </Grid.Resources>
-        <Views:GameControl HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <ContentControl Content="{Binding GameViewModel}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         <materialDesign:DialogHost
         IsOpen="{Binding IsOpenDialog,UpdateSourceTrigger=PropertyChanged}"
         >
             <materialDesign:DialogHost.DialogContent >
-                <ContentControl Content="{Binding CurrentViewModel}"/>
+                <ContentControl HorizontalAlignment="Center" VerticalAlignment="Center" Content="{Binding CurrentViewModel}"/>
             </materialDesign:DialogHost.DialogContent>
         </materialDesign:DialogHost>
     </Grid>

@@ -15,5 +15,12 @@ namespace WpfApp1.Stores
             get { return _currentViewModel; }
             set { _currentViewModel = value; } 
         }
+
+        private GameViewModel? _gameViewModel;
+        public GameViewModel? GameViewModel
+        {
+            get { return _gameViewModel; }
+            set { _gameViewModel = value; }
+        }
     }
 }

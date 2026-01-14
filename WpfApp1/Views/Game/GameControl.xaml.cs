@@ -23,8 +23,6 @@ namespace WpfApp1.Views
         public GameControl()
         {
             InitializeComponent();
-            DataContext = new GameViewModel();
-
         }
     }
 }
