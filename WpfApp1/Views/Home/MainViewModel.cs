@@ -31,7 +31,10 @@ namespace WpfApp1.Views.Home
 		public MainViewModel(NavigationStore navigationStore)
 		{
 			_navigationStore = navigationStore;
-			if(CurrentViewModel is ConnectionViewModel)
+			_navigationStore.CurrentViewModelChanged += OnCurrentViewModelChanged;
+            _navigationStore.GameViewModelChanged += OnGameViewModelChanged;
+
+            if (CurrentViewModel is ConnectionViewModel)
 			{
 				((ConnectionViewModel)CurrentViewModel).OnStart += OnCloseDialog;
             }
@@ -44,5 +47,13 @@ namespace WpfApp1.Views.Home
 				IsOpenDialog = !IsOpenDialog;
             }
 		}
+        private void OnCurrentViewModelChanged()
+        {
+            OnPropertyChanged(nameof(CurrentViewModel));
+        }
+        private void OnGameViewModelChanged()
+        {
+            OnPropertyChanged(nameof(GameViewModel));
+        }
     }
 }

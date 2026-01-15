@@ -13,14 +13,36 @@ namespace WpfApp1.Stores
         public ViewModelBase? CurrentViewModel
         { 
             get { return _currentViewModel; }
-            set { _currentViewModel = value; } 
+            set 
+            {
+                //_currentViewModel?.Dispose();
+                _currentViewModel = value;
+                OnCurrentViewModelChanged();
+            }
         }
 
         private GameViewModel? _gameViewModel;
         public GameViewModel? GameViewModel
         {
             get { return _gameViewModel; }
-            set { _gameViewModel = value; }
+            set 
+            {
+                _gameViewModel = value;
+                OnGameViewModelChanged();
+            }
+        }
+
+        public event Action? CurrentViewModelChanged;
+        public event Action? GameViewModelChanged;
+
+
+        private void OnCurrentViewModelChanged()
+        {
+            CurrentViewModelChanged?.Invoke();
+        }
+        private void OnGameViewModelChanged()
+        {
+            GameViewModelChanged?.Invoke();
         }
     }
 }
