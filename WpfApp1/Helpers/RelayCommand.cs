@@ -1,18 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Input;
+﻿using System.Windows.Input;
 
 namespace WpfApp1.Helpers
 {
     internal class RelayCommand : ICommand
     {
         private Action<object?>? execute;
-        private Func<object?, bool>? canExecute; 
+        private Func<object?, bool>? canExecute;
 
         public event EventHandler? CanExecuteChanged
         {
@@ -32,8 +25,8 @@ namespace WpfApp1.Helpers
         }
 
         public void Execute(object? parameter)
-        {   
+        {
             this.execute?.Invoke(parameter);
         }
-    } 
+    }
 }

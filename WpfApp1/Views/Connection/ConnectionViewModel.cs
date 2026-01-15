@@ -1,73 +1,65 @@
-﻿using ControlzEx.Standard;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using WpfApp1.Helpers;
+﻿using WpfApp1.Helpers;
 
 namespace WpfApp1.Views
 {
     internal class ConnectionViewModel : ViewModelBase
     {
         #region Props
-        
+
         private bool isProcessing;
-		public bool IsProcessing
+        public bool IsProcessing
         {
-			get
-			{
-				return isProcessing;
-			}
-			set
-			{
+            get
+            {
+                return isProcessing;
+            }
+            set
+            {
                 isProcessing = value;
-				OnPropertyChanged(nameof(IsProcessing));
-			}
-		}
+                OnPropertyChanged(nameof(IsProcessing));
+            }
+        }
 
-		private int inPort;
-		public int InPort
-		{
-			get
-			{
-				return inPort;
-			}
-			set
-			{
-				inPort = value;
-				OnPropertyChanged(nameof(InPort));
-			}
-		}
+        private int inPort;
+        public int InPort
+        {
+            get
+            {
+                return inPort;
+            }
+            set
+            {
+                inPort = value;
+                OnPropertyChanged(nameof(InPort));
+            }
+        }
 
-		private int outPort;
-		public int OutPort
-		{
-			get
-			{
-				return outPort;
-			}
-			set
-			{
-				outPort = value;
-				OnPropertyChanged(nameof(OutPort));
-			}
-		}
-		private string address;
-		public string Address
-		{
-			get
-			{
-				return address;
-			}
-			set
-			{
-				address = value;
-				OnPropertyChanged(nameof(Address));
-			}
-		}
+        private int outPort;
+        public int OutPort
+        {
+            get
+            {
+                return outPort;
+            }
+            set
+            {
+                outPort = value;
+                OnPropertyChanged(nameof(OutPort));
+            }
+        }
+        private string address;
+        public string Address
+        {
+            get
+            {
+                return address;
+            }
+            set
+            {
+                address = value;
+                OnPropertyChanged(nameof(Address));
+            }
+        }
         #endregion Props
 
         public event Action? OnStart;
@@ -82,20 +74,20 @@ namespace WpfApp1.Views
         #region Commands
         private RelayCommand? connectCommand;
 
-		public RelayCommand ConnectCommand
-		{
-			get
-			{
-				return connectCommand ??
-					(connectCommand = new RelayCommand(obj =>
-					{
+        public RelayCommand ConnectCommand
+        {
+            get
+            {
+                return connectCommand ??
+                    (connectCommand = new RelayCommand(obj =>
+                    {
                         IsProcessing = true;
                         InPort = 49159;
                         IsProcessing = false;
 
-                    }, (obj)=>TcpHelper.IsValidPort(InPort) ));
-			}
-		}
+                    }, (obj) => TcpHelper.IsValidPort(InPort)));
+            }
+        }
         private RelayCommand? createCommand;
 
         public RelayCommand CreateCommand
@@ -121,7 +113,7 @@ namespace WpfApp1.Views
                 return startCommand ??
                     (startCommand = new RelayCommand(obj =>
                     {
-						OnStart?.Invoke();
+                        OnStart?.Invoke();
                     }));
             }
         }

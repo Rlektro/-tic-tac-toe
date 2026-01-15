@@ -1,15 +1,4 @@
-﻿using ControlzEx.Standard;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Globalization;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Data;
-using WpfApp1.Helpers;
+﻿using WpfApp1.Helpers;
 using WpfApp1.Models;
 using WpfApp1.Stores;
 
@@ -41,7 +30,7 @@ namespace WpfApp1.Views
                     (selectSpace = new RelayCommand(async obj =>
                     {
                         string? index = obj as string;
-                        if(index != null)
+                        if (index != null)
                         {
                             SelectedSpace selectedSpace = new SelectedSpace()
                             {
@@ -50,7 +39,7 @@ namespace WpfApp1.Views
                             };
                             await _gameStore.SelectSpace(selectedSpace);
                         }
-                    })); 
+                    }));
             }
         }
         #endregion Commands

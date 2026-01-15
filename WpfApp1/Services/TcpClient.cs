@@ -1,17 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Sockets;
-using System.Text;
-using System.Threading.Tasks;
-using WpfApp1.Helpers;
+﻿using WpfApp1.Helpers;
 
 namespace WpfApp1.Services
 {
     class TcpClient
     {
         private TcpClient tcpClient;
-        public TcpClient() 
+        public TcpClient()
         {
             tcpClient = new TcpClient();
         }
@@ -19,9 +13,10 @@ namespace WpfApp1.Services
         public int Port
         {
             get { return _port; }
-            set {
+            set
+            {
                 if (TcpHelper.IsValidPort(value))
-                _port = value;
+                    _port = value;
             }
         }
 

@@ -1,19 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using WpfApp1.Helpers;
+﻿using WpfApp1.Helpers;
 
 namespace WpfApp1.Models
 {
     internal class Game
     {
         private bool _isMyTurn;
-        private  BindableTwoDArray<string> _board;
+        private BindableTwoDArray<string> _board;
         private GameResult? _result;
         public event Action? GameEnded;
 
@@ -26,7 +18,7 @@ namespace WpfApp1.Models
             _board = new BindableTwoDArray<string>(3, 3);
             Clear();
         }
-        
+
         public void Clear()
         {
             for (int i = 0; i < 3; i++)

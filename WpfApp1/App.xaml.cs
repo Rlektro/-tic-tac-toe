@@ -1,7 +1,4 @@
-﻿using MahApps.Metro.Controls;
-using System.Configuration;
-using System.Data;
-using System.Windows;
+﻿using System.Windows;
 using WpfApp1.Models;
 using WpfApp1.Stores;
 using WpfApp1.Views;
@@ -34,7 +31,7 @@ namespace WpfApp1
             MainWindow.Show();
             base.OnStartup(e);
         }
-        
+
     }
 
 }

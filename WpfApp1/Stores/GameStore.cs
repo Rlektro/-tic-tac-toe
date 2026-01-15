@@ -1,12 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 using WpfApp1.Helpers;
 using WpfApp1.Models;
-using WpfApp1.Views;
 
 namespace WpfApp1.Stores
 {
@@ -19,7 +12,7 @@ namespace WpfApp1.Stores
 
         public event Action<SelectedSpace>? SelectedSpace;
 
-        public GameStore(Game game) 
+        public GameStore(Game game)
         {
             _game = game;
             _board = game.Board;

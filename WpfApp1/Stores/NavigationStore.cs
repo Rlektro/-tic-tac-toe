@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using WpfApp1.Views;
+﻿using WpfApp1.Views;
 
 namespace WpfApp1.Stores
 {
@@ -11,9 +6,9 @@ namespace WpfApp1.Stores
     {
         private ViewModelBase? _currentViewModel;
         public ViewModelBase? CurrentViewModel
-        { 
+        {
             get { return _currentViewModel; }
-            set 
+            set
             {
                 //_currentViewModel?.Dispose();
                 _currentViewModel = value;
@@ -25,7 +20,7 @@ namespace WpfApp1.Stores
         public GameViewModel? GameViewModel
         {
             get { return _gameViewModel; }
-            set 
+            set
             {
                 _gameViewModel = value;
                 OnGameViewModelChanged();
