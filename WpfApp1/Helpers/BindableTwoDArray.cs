@@ -38,12 +38,12 @@ namespace WpfApp1.Helpers
             }
         }
 
-        public string GetStringIndex(int c1, int c2)
+        public static string GetStringIndex(int c1, int c2)
         {
             return c1.ToString() + "-" + c2.ToString();
         }
 
-        private void SplitIndex(string index, out int c1, out int c2)
+        public void SplitIndex(string index, out int c1, out int c2)
         {
             var parts = index.Split('-');
             if (parts.Length != 2)
