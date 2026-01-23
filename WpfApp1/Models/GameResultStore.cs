@@ -11,7 +11,7 @@ namespace WpfApp1.Models
         public GameResultData? CurrentGameResult
         {
             get => _currentGameResult;
-            private set
+            set
             {
                 _currentGameResult = value;
                 OnCurrentResultChanged?.Invoke();

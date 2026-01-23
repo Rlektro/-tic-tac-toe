@@ -9,6 +9,8 @@ namespace WpfApp1.Models
         private GameSymbol _currentTurn;
         private readonly GameSymbol[,] _board;
         private GameStatus _currentStatus;
+
+        public GameSymbol CurrentTurn => _currentTurn;
         public GameSymbol[,] Board => _board;
         public GameStatus CurrentStatus => _currentStatus;
 

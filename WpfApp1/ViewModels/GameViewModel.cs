@@ -14,8 +14,7 @@ namespace WpfApp1.ViewModels
     {
         private readonly GameService _gameService;
 
-        private readonly Game _game;
-        private readonly BindableTwoDArray<string> _board;
+        private BindableTwoDArray<string> _board;
         public event Action<string>? OnWorning;
 
 
@@ -23,19 +22,21 @@ namespace WpfApp1.ViewModels
         public BindableTwoDArray<string> Board => _board;
         #endregion Props
 
-        public GameViewModel(Game game, GameService gameService)
+        public GameViewModel(GameService gameService)
         {
-            _game = game;
             _gameService = gameService;
-            //_board = _game.Board;
+            _gameService.CurrentBoardChenged += UpdateBoard;
+            _board = new BindableTwoDArray<string>(3,3);
         }
-        private void UpdateBoard()
+        private void UpdateBoard(GameSymbol[,] board)
         {
-
-        }
-        private void OnGameStarted()
-        {
-
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    _board[i, j] = SymbolToSring(board[i, j]);
+                }
+            }
         }
         private string SymbolToSring(GameSymbol gameSymbol)
         {
@@ -59,16 +60,9 @@ namespace WpfApp1.ViewModels
                         string? index = obj as string;
                         if (index != null)
                         {
-                            int row;
-                            int column;
-                            _board.SplitIndex(index, out row, out column);
-                            // TEST: _board[index] = "X";
-                            //MoveData selectedSpace = new MoveData()
-                            //{
-                            //    Index = index,
-                            //    Symbol = GameSymbol.X,
-                            //};
-                            //await _gameStore.SelectSpace(selectedSpace);
+                            int row = index[0] - '0';
+                            int column = index[2] - '0';
+                            await _gameService.MakeMoveAsync(row,column);
                         }
                     }
                     catch (WrongTurnException)
@@ -76,7 +70,7 @@ namespace WpfApp1.ViewModels
                         OnWorning?.Invoke("Не твой ход");
                     }
 
-                }, obj => _game.CurrentStatus == GameStatus.InProgress);
+                }, obj => true);
             }
         }
         #endregion Commands
