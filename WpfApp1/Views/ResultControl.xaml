@@ -18,18 +18,21 @@ IsEnabled="{Binding IsEnabled,UpdateSourceTrigger=PropertyChanged}"
                     <TabItem.Header>
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon Kind="NintendoGameBoy" VerticalAlignment="Center"/>
-                            <Label>Резкльтат игры</Label>
+                            <Label>Результат игры</Label>
                         </StackPanel>
                     </TabItem.Header>
                     <Grid>
                         <StackPanel HorizontalAlignment="Center">
                             <StackPanel Orientation="Horizontal" Margin="5">
-                                <TextBlock VerticalAlignment="Center" Text="Игру выиграли: ">
+                                <TextBlock VerticalAlignment="Center">
                                     <TextBlock.Style>
                                         <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="TextBlock">
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsDraw}" Value="True">
                                                     <Setter Property="Text" Value="Игра закончилась ничьей"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsDraw}" Value="False">
+                                                    <Setter Property="Text" Value="Игру выиграли: "/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>

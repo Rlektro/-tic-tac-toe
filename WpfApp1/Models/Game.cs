@@ -115,7 +115,7 @@ namespace WpfApp1.Models
             GameEnded?.Invoke(result);
             return true;
         }
-        private void Clear()
+        public void Clear()
         {
             _currentStatus = GameStatus.NotStarted;
             _currentTurn = GameSymbol.X;

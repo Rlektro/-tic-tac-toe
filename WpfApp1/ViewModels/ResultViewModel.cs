@@ -13,8 +13,8 @@ namespace WpfApp1.ViewModels
 {
     internal class ResultViewModel  : ViewModelBase
     {
-		private String? _winnerSymbol;
-		public String? WinnerSymbol
+		private string? _winnerSymbol;
+		public string? WinnerSymbol
 		{
 			get
 			{

@@ -57,12 +57,13 @@ namespace WpfApp1.Services
         }
         private void Start()
         {
-            GameStarted?.Invoke();
+            _game.Clear();
+            CurrentBoardChenged?.Invoke(_game.Board);
         }
         private void OnGameEnded(GameResultData gameResult)
         {
-            _gameResultStore.CurrentGameResult = gameResult;
             _navigationService.Navigate();
+            _gameResultStore.CurrentGameResult = gameResult;
         }
         public GameSymbol[,] GetBoard()
         {
