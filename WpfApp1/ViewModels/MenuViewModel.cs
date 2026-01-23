@@ -1,8 +1,11 @@
-﻿using WpfApp1.Helpers;
+﻿using CommunityToolkit.Mvvm.Input;
+using WpfApp1.Helpers;
+using WpfApp1.Services;
+using WpfApp1.Services.Navigation;
 
-namespace WpfApp1.Views
+namespace WpfApp1.ViewModels
 {
-    internal class ConnectionViewModel : ViewModelBase
+    internal class MenuViewModel : ViewModelBase
     {
         #region Props
 
@@ -62,59 +65,58 @@ namespace WpfApp1.Views
         }
         #endregion Props
 
-        public event Action? OnStart;
+        private readonly GameService _gameService;
+        private readonly INavigationService<MenuViewModel> _navigationService;
 
-        public ConnectionViewModel()
+        public MenuViewModel(INavigationService<MenuViewModel> navigationService, GameService gameService)
         {
+            _navigationService = navigationService;
+            _gameService = gameService;
             isProcessing = false;
             inPort = 49152;
             address = "";
             outPort = 49152;
         }
+
         #region Commands
-        private RelayCommand? connectCommand;
-
-        public RelayCommand ConnectCommand
+        public IAsyncRelayCommand ConnectCommand
         {
             get
             {
-                return connectCommand ??
-                    (connectCommand = new RelayCommand(obj =>
-                    {
-                        IsProcessing = true;
-                        InPort = 49159;
-                        IsProcessing = false;
+                return new AsyncRelayCommand(async () =>
+                {
+                    IsProcessing = true;
 
-                    }, (obj) => TcpHelper.IsValidPort(InPort)));
+                    await _gameService.JoinGameAsync(address, inPort);
+
+                    IsProcessing = false;
+                }, () => TcpHelper.IsValidPort(InPort));
             }
         }
-        private RelayCommand? createCommand;
-
-        public RelayCommand CreateCommand
+        public IAsyncRelayCommand CreateCommand
         {
             get
             {
-                return createCommand ??
-                    (createCommand = new RelayCommand(obj =>
-                    {
-                        IsProcessing = true;
-                        OutPort = 49159;
-                        IsProcessing = false;
+                return new AsyncRelayCommand(async () =>
+                {
+                    IsProcessing = true;
+                    await _gameService.CreateGameAsync(outPort);
 
-                    }, (obj) => TcpHelper.IsValidPort(OutPort) && TcpHelper.IsValidIPv4(Address)));
+                    IsProcessing = false;
+                }, () => TcpHelper.IsValidPort(OutPort) && TcpHelper.IsValidIPv4(Address));
             }
         }
-        private RelayCommand? startCommand;
-
-        public RelayCommand StartCommand
+        public IAsyncRelayCommand StartCommand
         {
             get
             {
-                return startCommand ??
-                    (startCommand = new RelayCommand(obj =>
-                    {
-                        OnStart?.Invoke();
-                    }));
+                return new AsyncRelayCommand(async () =>
+                {
+                    await _gameService.StartLocalAsync();
+
+                    _navigationService.CloseDialog();
+                    //DrawerHost.OpenDrawerCommand.Execute(Dock.Top);
+                });
             }
         }
         #endregion Commands

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace WpfApp1.Views
+namespace WpfApp1.ViewModels
 {
     public class ViewModelBase : INotifyPropertyChanged
     {
