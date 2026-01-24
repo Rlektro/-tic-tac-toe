@@ -29,7 +29,6 @@ namespace WpfApp1.Services
         public ConnectionRole CurrentRole => _currentRole;
         public event Action? OnConnected;
         public event Action? OnDisconnected;
-        public event Action<string>? OnError;
         public event Action<string>? OnStatusChanged;
         #endregion
 
@@ -50,7 +49,7 @@ namespace WpfApp1.Services
             }
             catch (Exception ex)
             {
-                OnError?.Invoke($"Ошибка запуска сервера: {ex.Message}");
+                throw new Exception($"Ошибка запуска сервера: {ex.Message}");
             }
         }
         private async Task AcceptConnectionsAsync(CancellationToken cancellationToken)
@@ -84,7 +83,7 @@ namespace WpfApp1.Services
                 }
                 catch(Exception ex)
                 {
-                    OnError?.Invoke($"Ошибка принятия подключения: {ex.Message}");
+                    throw new Exception($"Ошибка принятия подключения: {ex.Message}");
                 }
             }
         }
@@ -113,7 +112,7 @@ namespace WpfApp1.Services
             }
             catch (Exception ex)
             {
-                OnError?.Invoke($"Ошибка подключения: {ex.Message}");
+                throw new Exception($"Ошибка подключения: {ex.Message}");
             }
         }
         public async Task SendMessageAsync(GameMessage message)
@@ -126,8 +125,8 @@ namespace WpfApp1.Services
             }
             catch (Exception ex)
             {
-                OnError?.Invoke($"Ошибка отправки: {ex.Message}");
                 Disconnect();
+                throw new Exception($"Ошибка отправки: {ex.Message}");
             }
         }
         public void Disconnect()

@@ -6,6 +6,7 @@ using WpfApp1.Exceptions;
 using WpfApp1.Helpers;
 using WpfApp1.Models;
 using WpfApp1.Services;
+using WpfApp1.Services.Notification;
 using WpfApp1.Stores;
 
 namespace WpfApp1.ViewModels
@@ -13,17 +14,18 @@ namespace WpfApp1.ViewModels
     internal class GameViewModel : ViewModelBase
     {
         private readonly GameService _gameService;
+        private readonly INotificationService _notificationService;
 
         private BindableTwoDArray<string> _board;
-        public event Action<string>? OnWorning;
-
+        
 
         #region Props
         public BindableTwoDArray<string> Board => _board;
         #endregion Props
 
-        public GameViewModel(GameService gameService)
+        public GameViewModel(GameService gameService, INotificationService notificationService)
         {
+            _notificationService = notificationService;
             _gameService = gameService;
             _gameService.CurrentBoardChenged += UpdateBoard;
             _board = new BindableTwoDArray<string>(3,3);
@@ -67,10 +69,14 @@ namespace WpfApp1.ViewModels
                     }
                     catch (WrongTurnException)
                     {
-                        OnWorning?.Invoke("Не твой ход");
+                        _notificationService.OnWarning("Не твой ход!");
+                    }
+                    catch (Exception ex)
+                    {
+                        _notificationService.OnError(ex.Message);
                     }
 
-                }, obj => true);
+                });
             }
         }
         #endregion Commands

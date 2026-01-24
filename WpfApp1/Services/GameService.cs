@@ -18,9 +18,8 @@ namespace WpfApp1.Services
         private GameMode _gameMode;
 
         public event Action<GameSymbol[,]>? CurrentBoardChenged;
-        public event Action? GameStarted;
-        //public event Action<string>? OnStatusChanged;
-        public event Action<string>? Error;
+        public event Action<string>? OnStatusChanged;
+
 
         public GameService(Game game,GameResultStore gameResultStore,NetworkService networkService,INavigationService<ResultViewModel> navigationService)
         {
