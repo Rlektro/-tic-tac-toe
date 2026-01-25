@@ -1,48 +1,33 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using WpfApp1.Views;
+﻿using WpfApp1.ViewModels;
 
 namespace WpfApp1.Stores
 {
     internal class NavigationStore
     {
-        private ViewModelBase? _currentViewModel;
-        public ViewModelBase? CurrentViewModel
-        { 
-            get { return _currentViewModel; }
-            set 
+        private ViewModelBase? _currentDialogViewModel;
+        public ViewModelBase? CurrentDialogViewModel
+        {
+            get { return _currentDialogViewModel; }
+            set
             {
-                //_currentViewModel?.Dispose();
-                _currentViewModel = value;
-                OnCurrentViewModelChanged();
+                //_currentDialogViewModel?.Dispose();
+                _currentDialogViewModel = value;
+                CurrentDialogViewModelChanged?.Invoke();
+
             }
         }
-
-        private GameViewModel? _gameViewModel;
-        public GameViewModel? GameViewModel
+        private bool _isOpenDialog;
+        public bool IsOpenDialog
         {
-            get { return _gameViewModel; }
-            set 
+            get { return _isOpenDialog; }
+            set
             {
-                _gameViewModel = value;
-                OnGameViewModelChanged();
+                _isOpenDialog = value;
+                IsOpenDialogChanged?.Invoke();
+
             }
         }
-
-        public event Action? CurrentViewModelChanged;
-        public event Action? GameViewModelChanged;
-
-
-        private void OnCurrentViewModelChanged()
-        {
-            CurrentViewModelChanged?.Invoke();
-        }
-        private void OnGameViewModelChanged()
-        {
-            GameViewModelChanged?.Invoke();
-        }
+        public event Action? CurrentDialogViewModelChanged;
+        public event Action? IsOpenDialogChanged;
     }
 }

@@ -1,0 +1,50 @@
+﻿<UserControl x:Class="WpfApp1.Views.ResultControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WpfApp1.Views"
+             xmlns:materialDesign="clr-namespace:MaterialDesignThemes.Wpf;assembly=MaterialDesignThemes.Wpf"
+             mc:Ignorable="d" 
+            >
+    <Grid Width="300">
+        <materialDesign:Card>
+            <TabControl
+materialDesign:ColorZoneAssist.Mode="PrimaryDark"
+Style="{StaticResource MaterialDesignFilledTabControl}"
+>
+                <TabItem>
+                    <TabItem.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="NintendoGameBoy" VerticalAlignment="Center"/>
+                            <Label>Результат игры</Label>
+                        </StackPanel>
+                    </TabItem.Header>
+                    <Grid>
+                        <StackPanel HorizontalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Margin="5">
+                                <TextBlock VerticalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsDraw}" Value="True">
+                                                    <Setter Property="Text" Value="Игра закончилась ничьей"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsDraw}" Value="False">
+                                                    <Setter Property="Text" Value="Игру выиграли: "/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <Label Content="{Binding WinnerSymbol,UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            <Button Command="{Binding ReturnToMenu}" HorizontalAlignment="Center" Margin="10" Content="Ok">
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>
