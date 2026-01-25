@@ -12,7 +12,6 @@
             <TabControl
 materialDesign:ColorZoneAssist.Mode="PrimaryDark"
 Style="{StaticResource MaterialDesignFilledTabControl}"
-IsEnabled="{Binding IsEnabled,UpdateSourceTrigger=PropertyChanged}"
 >
                 <TabItem>
                     <TabItem.Header>
