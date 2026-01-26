@@ -13,30 +13,17 @@ namespace WpfApp1.ViewModels
 {
     internal class ResultViewModel  : ViewModelBase
     {
-		private string? _winnerSymbol;
-		public string? WinnerSymbol
+		private string? _text;
+		public string? Text
 		{
 			get
 			{
-				return _winnerSymbol;
+				return _text;
 			}
 			set
 			{
-				_winnerSymbol = value;
-				OnPropertyChanged(nameof(WinnerSymbol));
-			}
-		}
-		private bool _isDraw;
-		public bool IsDraw
-		{
-			get
-			{
-				return _isDraw;
-			}
-			set
-			{
-				_isDraw = value;
-				OnPropertyChanged(nameof(IsDraw));
+				_text = value;
+				OnPropertyChanged(nameof(Text));
 			}
 		}
 		private GameResultStore _resultStore;
@@ -49,13 +36,28 @@ namespace WpfApp1.ViewModels
         }
         private void UpdateCurrentGameResult()
         {
-			WinnerSymbol = _resultStore.CurrentGameResult!.Winner switch 
-			{ 
-				GameSymbol.X => "X",
-				GameSymbol.O => "O",
-				_ =>" "
-			};
-            IsDraw = _resultStore.CurrentGameResult!.IsDraw;
+			if (_resultStore.CurrentGameResult != null) {
+				if (_resultStore.CurrentGameResult.IsDraw)
+				{
+					Text = "Игра закончилась ничьей";
+					return;
+                }
+				else if (_resultStore.CurrentGameResult.IsAnotherEnd)
+				{
+                    Text = _resultStore.CurrentGameResult.Text;
+                    return;
+                }
+				else
+				{
+					Text = "Игру выиграли: ";
+					Text += _resultStore.CurrentGameResult.Winner switch
+                    {
+                        GameSymbol.X => "X",
+                        GameSymbol.O => "O",
+                        _ => " "
+                    };
+                }
+			}
         }
          public IAsyncRelayCommand ReturnToMenu
 		{

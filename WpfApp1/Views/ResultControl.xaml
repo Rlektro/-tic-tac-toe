@@ -10,9 +10,9 @@
     <Grid Width="300">
         <materialDesign:Card>
             <TabControl
-materialDesign:ColorZoneAssist.Mode="PrimaryDark"
-Style="{StaticResource MaterialDesignFilledTabControl}"
->
+            materialDesign:ColorZoneAssist.Mode="PrimaryDark"
+            Style="{StaticResource MaterialDesignFilledTabControl}"
+            >
                 <TabItem>
                     <TabItem.Header>
                         <StackPanel Orientation="Horizontal">
@@ -23,21 +23,7 @@ Style="{StaticResource MaterialDesignFilledTabControl}"
                     <Grid>
                         <StackPanel HorizontalAlignment="Center">
                             <StackPanel Orientation="Horizontal" Margin="5">
-                                <TextBlock VerticalAlignment="Center">
-                                    <TextBlock.Style>
-                                        <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="TextBlock">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding IsDraw}" Value="True">
-                                                    <Setter Property="Text" Value="Игра закончилась ничьей"/>
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding IsDraw}" Value="False">
-                                                    <Setter Property="Text" Value="Игру выиграли: "/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
-                                <Label Content="{Binding WinnerSymbol,UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock VerticalAlignment="Center" Text="{Binding Text,UpdateSourceTrigger=PropertyChanged}"/>
                             </StackPanel>
                             <Button Command="{Binding ReturnToMenu}" HorizontalAlignment="Center" Margin="10" Content="Ok">
                             </Button>
