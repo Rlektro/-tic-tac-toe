@@ -21,22 +21,31 @@ namespace WpfApp1.Models
             _board = new GameSymbol[3, 3];
             Clear();
         }
-        public async Task SelectSpace(MoveData moveData)
+        public bool IsMoveValid(MoveData moveData)
         {
             if (_currentTurn == moveData.Symbol)
             {
-                if (_board[moveData.Row,moveData.Column] == GameSymbol.Empty)
+                if (_board[moveData.Row, moveData.Column] == GameSymbol.Empty)
                 {
-                    _board[moveData.Row, moveData.Column] = moveData.Symbol;
-                    if (CheckWin()) return;
-                    if (CheckDraw()) return; 
-                    _currentTurn = _currentTurn == GameSymbol.X ? GameSymbol.O : GameSymbol.X;
+                    return true;
                 }
+                return false;
             }
             else
             {
                 throw new WrongTurnException(_currentTurn, moveData.Symbol);
             }
+        }
+        public async Task SelectSpace(MoveData moveData)
+        {
+            if (IsMoveValid(moveData))
+            {
+                _board[moveData.Row, moveData.Column] = moveData.Symbol;
+                if (CheckWin()) return;
+                if (CheckDraw()) return;
+                _currentTurn = _currentTurn == GameSymbol.X ? GameSymbol.O : GameSymbol.X;
+            }
+
         }
         public bool CheckWin()
         {
@@ -47,10 +56,13 @@ namespace WpfApp1.Models
                 if (board[i, 0] != GameSymbol.Empty &&
                     board[i, 0] == board[i, 1] && board[i, 1] == board[i, 2])
                 {
+                    _currentStatus = GameStatus.Finished;
                     GameEnded?.Invoke(new GameResultData()
                     {
                         Winner = board[i, 0],
                         IsDraw = false,
+                        IsAnotherEnd = false,
+                        Text = null,
                     });
                     return true;
                 }
@@ -62,10 +74,14 @@ namespace WpfApp1.Models
                 if (board[0, i] != GameSymbol.Empty &&
                     board[0, i] == board[1, i] && board[1, i] == board[2, i])
                 {
+                    _currentStatus = GameStatus.Finished;
+
                     GameEnded?.Invoke(new GameResultData()
                     {
                         Winner = board[0, i],
                         IsDraw = false,
+                        IsAnotherEnd = false,
+                        Text = null,
                     });
                     return true;
                 }
@@ -75,10 +91,13 @@ namespace WpfApp1.Models
             if (board[0, 0] != GameSymbol.Empty &&
                 board[0, 0] == board[1, 1] && board[1, 1] == board[2, 2])
             {
+                _currentStatus = GameStatus.Finished;
                 GameEnded?.Invoke(new GameResultData()
                 {
                     Winner = board[0, 0],
                     IsDraw = false,
+                    IsAnotherEnd = false,
+                    Text = null,
                 });
                 return true;
             }
@@ -86,10 +105,13 @@ namespace WpfApp1.Models
             if (board[0, 2] != GameSymbol.Empty &&
                 board[0, 2] == board[1, 1] && board[1, 1] == board[2, 0])
             {
+                _currentStatus = GameStatus.Finished;
                 GameEnded?.Invoke(new GameResultData()
                 {
                     Winner = board[0, 2],
                     IsDraw = false,
+                    IsAnotherEnd = false,
+                    Text = null,
                 });
                 return true;
             }
@@ -111,7 +133,10 @@ namespace WpfApp1.Models
             {
                 Winner = null,
                 IsDraw = true,
+                IsAnotherEnd = false,
+                Text = null,
             };
+            _currentStatus = GameStatus.Finished;
             GameEnded?.Invoke(result);
             return true;
         }

@@ -27,6 +27,9 @@ namespace WpfApp1.DTOs
     {
         public GameSymbol? Winner { get; set; }
         public bool IsDraw { get; init; }
+        public bool IsAnotherEnd { get; init; }
+        public string? Text { get; init; }
+        
     }
     public record MoveData
     {

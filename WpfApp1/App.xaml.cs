@@ -41,6 +41,8 @@ namespace WpfApp1
             services.AddTransient<MenuViewModel>();
             services.AddTransient<ResultViewModel>();
             services.AddSingleton<MainViewModel>();
+            services.AddSingleton<LoadViewModel>();
+
 
             // 3. Регистрация фабрик 
             services.AddTransient<Func<MenuViewModel>>(sp =>

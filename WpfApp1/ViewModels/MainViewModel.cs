@@ -38,7 +38,7 @@ namespace WpfApp1.ViewModels
 
 
         public ViewModelBase? CurrentViewModel => _navigationStore.CurrentDialogViewModel;
-        public GameViewModel? GameViewModel {  get; }
+        public GameViewModel GameViewModel {  get; }
         public MainViewModel(NavigationStore navigationStore,INotificationService notificationService, GameViewModel gameViewModel)
         {
             _messageQueue = new SnackbarMessageQueue();
@@ -54,12 +54,10 @@ namespace WpfApp1.ViewModels
         private void OnError(string error)
         {
             MessageQueue.Enqueue(error);
-            //TODO: Отображение ошибок 
         }
         private void OnWarning(string warning)
         {
             MessageQueue.Enqueue(warning);
-            //TODO: Отображение предупреждений 
         }
         private void OnCurrentViewModelChanged()
         {
