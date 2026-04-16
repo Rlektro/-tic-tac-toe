@@ -5,9 +5,9 @@ namespace WpfApp1.Views
     /// <summary>
     /// Логика взаимодействия для ConnectionControl.xaml
     /// </summary>
-    public partial class ConnectionControl : UserControl
+    public partial class MenuControl : UserControl
     {
-        public ConnectionControl()
+        public MenuControl()
         {
             InitializeComponent();
         }

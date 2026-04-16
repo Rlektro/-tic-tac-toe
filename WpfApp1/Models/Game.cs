@@ -1,104 +1,130 @@
-﻿using WpfApp1.Helpers;
+﻿using WpfApp1.DTOs;
+using WpfApp1.Exceptions;
+using WpfApp1.Helpers;
 
 namespace WpfApp1.Models
 {
     internal class Game
     {
-        private bool _isMyTurn;
-        private BindableTwoDArray<string> _board;
-        private GameResult? _result;
-        public event Action? GameEnded;
+        private GameSymbol _currentTurn;
+        private readonly GameSymbol[,] _board;
+        private GameStatus _currentStatus;
 
-        public GameResult? Result => _result;
-        public BindableTwoDArray<string> Board => _board;
+        public GameSymbol CurrentTurn => _currentTurn;
+        public GameSymbol[,] Board => _board;
+        public GameStatus CurrentStatus => _currentStatus;
 
-        public Game(bool isHost)
+        public event Action<GameResultData>? GameEnded;
+
+        public Game()
         {
-            _result = new GameResult();
-            _board = new BindableTwoDArray<string>(3, 3);
+            _board = new GameSymbol[3, 3];
             Clear();
         }
-
-        public void Clear()
+        public async Task SelectSpace(MoveData moveData)
         {
-            for (int i = 0; i < 3; i++)
+            if (_currentTurn == moveData.Symbol)
             {
-                for (int y = 0; y < 3; y++)
+                if (_board[moveData.Row,moveData.Column] == GameSymbol.Empty)
                 {
-                    _board[i, y] = "";
+                    _board[moveData.Row, moveData.Column] = moveData.Symbol;
+                    if (CheckWin()) return;
+                    if (CheckDraw()) return; 
+                    _currentTurn = _currentTurn == GameSymbol.X ? GameSymbol.O : GameSymbol.X;
                 }
+            }
+            else
+            {
+                throw new WrongTurnException(_currentTurn, moveData.Symbol);
             }
         }
         public bool CheckWin()
         {
-            string[,] board = _board;
-            return (board[0, 0] == board[0, 1] && board[0, 1] == board[0, 2]) ||
-                (board[1, 0] == board[1, 1] && board[1, 1] == board[1, 2]) ||
-                (board[2, 0] == board[2, 1] && board[2, 1] == board[2, 2]) ||
-                (board[0, 0] == board[1, 0] && board[1, 0] == board[2, 0]) ||
-                (board[0, 1] == board[1, 1] && board[1, 1] == board[2, 1]) ||
-                (board[0, 2] == board[1, 2] && board[1, 2] == board[2, 2]) ||
-                (board[0, 0] == board[1, 1] && board[1, 1] == board[2, 2]) ||
-                (board[0, 2] == board[1, 1] && board[1, 1] == board[2, 0]);
+            GameSymbol[,] board = _board;
+            // Проверка строк
+            for (int i = 0; i < 3; i++)
+            {
+                if (board[i, 0] != GameSymbol.Empty &&
+                    board[i, 0] == board[i, 1] && board[i, 1] == board[i, 2])
+                {
+                    GameEnded?.Invoke(new GameResultData()
+                    {
+                        Winner = board[i, 0],
+                        IsDraw = false,
+                    });
+                    return true;
+                }
+            }
+
+            // Проверка столбцов
+            for (int i = 0; i < 3; i++)
+            {
+                if (board[0, i] != GameSymbol.Empty &&
+                    board[0, i] == board[1, i] && board[1, i] == board[2, i])
+                {
+                    GameEnded?.Invoke(new GameResultData()
+                    {
+                        Winner = board[0, i],
+                        IsDraw = false,
+                    });
+                    return true;
+                }
+            }
+
+            // Проверка диагоналей
+            if (board[0, 0] != GameSymbol.Empty &&
+                board[0, 0] == board[1, 1] && board[1, 1] == board[2, 2])
+            {
+                GameEnded?.Invoke(new GameResultData()
+                {
+                    Winner = board[0, 0],
+                    IsDraw = false,
+                });
+                return true;
+            }
+
+            if (board[0, 2] != GameSymbol.Empty &&
+                board[0, 2] == board[1, 1] && board[1, 1] == board[2, 0])
+            {
+                GameEnded?.Invoke(new GameResultData()
+                {
+                    Winner = board[0, 2],
+                    IsDraw = false,
+                });
+                return true;
+            }
+
+            return false;
+            
         }
         public bool CheckDraw()
         {
-            string[,] board = _board;
+            GameSymbol[,] board = _board;
 
             // Проверяем, остались ли свободные ячейки
-            foreach (string cell in board)
+            foreach (GameSymbol cell in board)
             {
-                if (cell != "X" && cell != "O")
+                if (cell == GameSymbol.Empty)
                     return false;
             }
+            GameResultData result = new GameResultData()
+            {
+                Winner = null,
+                IsDraw = true,
+            };
+            GameEnded?.Invoke(result);
             return true;
         }
-        public async Task SelectSpace(SelectedSpace selectedSpace)
+        private void Clear()
         {
-            //TEST:
-            bool selectResult = false;
-            //if (_isMyTurn) return false;
-            if (_isMyTurn)
+            _currentStatus = GameStatus.NotStarted;
+            _currentTurn = GameSymbol.X;
+            for (int i = 0; i < 3; i++)
             {
-                if (_board[selectedSpace.Index] == "")
+                for (int y = 0; y < 3; y++)
                 {
-                    _board[selectedSpace.Index] = selectedSpace.Symbol;
-                    selectResult = true;
+                    _board[i, y] = GameSymbol.Empty;
                 }
-                selectResult = false;
-            }
-            else
-            {
-                if (_board[selectedSpace.Index] == "")
-                {
-                    _board[selectedSpace.Index] = selectedSpace.Symbol;
-                    selectResult = true;
-                }
-                selectResult = false;
-            }
-            if (selectResult)
-            {
-                if (CheckWin())
-                {
-                    _result = new GameResult()
-                    {
-                        Winner = "",
-                        IsDraw = false,
-                    };
-                    GameEnded?.Invoke();
-
-                }
-                if (CheckDraw())
-                {
-                    _result = new GameResult()
-                    {
-                        Winner = "",
-                        IsDraw = true,
-                    };
-                    GameEnded?.Invoke();
-
-                }
-                _isMyTurn = !_isMyTurn;
             }
         }
     }
