@@ -6,6 +6,7 @@ using System.Windows.Navigation;
 using WpfApp1.Models;
 using WpfApp1.Services;
 using WpfApp1.Services.Navigation;
+using WpfApp1.Services.Notification;
 using WpfApp1.Stores;
 using WpfApp1.ViewModels;
 using WpfApp1.Views;
@@ -33,12 +34,15 @@ namespace WpfApp1
             services.AddSingleton<GameService>();
             services.AddSingleton<NavigationStore>();
             services.AddSingleton<GameResultStore>();
+            services.AddSingleton<INotificationService,NotificationService>();
 
             // 2. Регистрация ViewModels
             services.AddTransient<GameViewModel>();
             services.AddTransient<MenuViewModel>();
             services.AddTransient<ResultViewModel>();
             services.AddSingleton<MainViewModel>();
+            services.AddSingleton<LoadViewModel>();
+
 
             // 3. Регистрация фабрик 
             services.AddTransient<Func<MenuViewModel>>(sp =>

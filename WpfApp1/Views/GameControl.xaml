@@ -18,7 +18,6 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="{Binding Text,UpdateSourceTrigger =PropertyChanged}"/>
         <Border BorderBrush="{StaticResource MaterialDesign.Brush.Primary.Dark.Foreground}" BorderThickness="0,0,3,3" Grid.Row="0" Grid.Column="0" >
             <Label x:Name="l1" Width="150" Height="150" FontSize="100" Content="{Binding Board[0-0],UpdateSourceTrigger =PropertyChanged}"  HorizontalContentAlignment="Center">
                 <i:Interaction.Triggers>

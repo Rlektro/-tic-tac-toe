@@ -4,114 +4,118 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:WpfApp1.Views"
-             xmlns:materialDesign="clr-namespace:MaterialDesignThemes.Wpf;assembly=MaterialDesignThemes.Wpf"
+             xmlns:Views="clr-namespace:WpfApp1.Views"
+            xmlns:ViewModels="clr-namespace:WpfApp1.ViewModels"
+             xmlns:md="clr-namespace:MaterialDesignThemes.Wpf;assembly=MaterialDesignThemes.Wpf"
              mc:Ignorable="d" 
              >
-    <Grid>
-        <materialDesign:Card>
-            <TabControl
-        materialDesign:ColorZoneAssist.Mode="PrimaryDark"
-        Style="{StaticResource MaterialDesignFilledTabControl}"
-        IsEnabled="{Binding IsEnabled,UpdateSourceTrigger=PropertyChanged}"
-        >
-                <TabItem>
-                    <TabItem.Header>
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="Connection" VerticalAlignment="Center"/>
-                            <Label>Подключиться</Label>
-                        </StackPanel>
-                    </TabItem.Header>
-                    <Grid>
-                        <StackPanel HorizontalAlignment="Center">
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type ViewModels:LoadViewModel}">
+            <Views:LoadControl/>
+        </DataTemplate>
+    </UserControl.Resources>
 
-                            <StackPanel Orientation="Horizontal" Margin="5">
-                                <Label VerticalAlignment="Center">
-                                    Порт:
-                                </Label>
-                                <materialDesign:NumericUpDown
-                                Width="100"
-                                Minimum="49152"
-                                Maximum="65535"
-                                Value="{Binding InPort,UpdateSourceTrigger=PropertyChanged}"
-                                />
-                            </StackPanel>
-                            <Button Command="{Binding ConnectCommand}" HorizontalAlignment="Center" Margin="10" Content="Connect">
-                                <Button.Style>
-                                    <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="Button">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsProcessing}" Value="True">
-                                                <Setter Property="IsEnabled" Value="False" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
-                        </StackPanel>
-                    </Grid>
-                </TabItem>
-                <TabItem>
-                    <TabItem.Header>
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="AccessPoint" VerticalAlignment="Center"/>
-                            <Label>Создать лобби</Label>
-                        </StackPanel>
-                    </TabItem.Header>
-                    <StackPanel HorizontalAlignment="Center">
-                        <StackPanel Orientation="Horizontal" Margin="5">
-                            <Label VerticalAlignment="Center">
-                                ip:
-                            </Label>
-                            <TextBox
-                            Width="120"
-                            MaxLength="15"
-                            Text="{Binding Address,UpdateSourceTrigger=PropertyChanged}"
-                            />
-                            <Label VerticalAlignment="Center">
-                                Порт:
-                            </Label>
-                            <materialDesign:NumericUpDown
-                            Width="30"
-                            Minimum="49152"
-                            Maximum="65535"
-                            FontSize="14"
-                            Value="{Binding OutPort,UpdateSourceTrigger=PropertyChanged}"
-                            />
-                        </StackPanel>
-                        <Button Command="{Binding CreateCommand}"  HorizontalAlignment="Center" Margin="10" Content="Create">
-                            <Button.Style>
-                                <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="Button">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsProcessing}" Value="True">
-                                            <Setter Property="IsEnabled" Value="False" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                        </Button>
-                    </StackPanel>
-                </TabItem>
-                <TabItem>
-                    <TabItem.Header>
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="DesktopClassic" VerticalAlignment="Center" />
-                            <Label>Локально</Label>
-                        </StackPanel>
-                    </TabItem.Header>
-                    <StackPanel HorizontalAlignment="Center">
-                        <Button Command="{Binding StartCommand}"  HorizontalAlignment="Center" Margin="10" Content="Start">
-                            <Button.Style>
-                                <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="Button">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsProcessing}" Value="True">
-                                            <Setter Property="IsEnabled" Value="False" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                        </Button>
-                    </StackPanel>
-                </TabItem>
-            </TabControl>
-        </materialDesign:Card>
+    <Grid>
+        <md:Card>
+            <md:Card.Style>
+                <Style BasedOn="{StaticResource MaterialDesignElevatedCard}" TargetType="md:Card">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsProcessing,UpdateSourceTrigger=PropertyChanged}" Value="True">
+                            <Setter Property="Content">
+                                <Setter.Value>
+                                    <ContentControl Content="{Binding LoadViewModel}"/>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsProcessing,UpdateSourceTrigger=PropertyChanged}" Value="False">
+                            <Setter Property="Content">
+                                <Setter.Value>
+                                    <Grid>
+                                        <TabControl
+    md:ColorZoneAssist.Mode="PrimaryDark"
+        Style="{StaticResource MaterialDesignFilledTabControl}"
+    >
+                                            <TabItem>
+                                                <TabItem.Header>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <md:PackIcon Kind="Connection" VerticalAlignment="Center"/>
+                                                        <Label>Подключиться</Label>
+                                                    </StackPanel>
+                                                </TabItem.Header>
+                                                <Grid>
+                                                    <StackPanel HorizontalAlignment="Center">
+
+                                                        <StackPanel Orientation="Horizontal" Margin="5">
+                                                            <Label VerticalAlignment="Center">
+                                                                ip:
+                                                            </Label>
+                                                            <TextBox
+                        x:Name="AddressTextBox"
+                        AutomationProperties.AutomationId="AddressTextBox"
+                        Width="120"
+                        MaxLength="15"
+                        Text="{Binding Address,UpdateSourceTrigger=PropertyChanged}"
+                        />
+                                                            <Label VerticalAlignment="Center">
+                                                                Порт:
+                                                            </Label>
+                                                            <md:NumericUpDown
+                        AutomationProperties.Name="InPort"
+                        Width="100"
+                        Minimum="49152"
+                        Maximum="65535"
+                        Value="{Binding InPort,UpdateSourceTrigger=PropertyChanged}"
+                        />
+                                                        </StackPanel>
+                                                        <Button Command="{Binding ConnectCommand}" HorizontalAlignment="Center" Margin="10" Content="Connect"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </TabItem>
+                                            <TabItem>
+                                                <TabItem.Header>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <md:PackIcon Kind="AccessPoint" VerticalAlignment="Center"/>
+                                                        <Label>Создать лобби</Label>
+                                                    </StackPanel>
+                                                </TabItem.Header>
+                                                <Grid>
+                                                    <StackPanel HorizontalAlignment="Center">
+                                                        <StackPanel Orientation="Horizontal" Margin="5">
+                                                            <Label VerticalAlignment="Center">
+                                                                Порт:
+                                                            </Label>
+                                                            <md:NumericUpDown
+                        AutomationProperties.Name="OutPort"
+                        Width="30"
+                        Minimum="49152"
+                        Maximum="65535"
+                        FontSize="14"
+                        Value="{Binding OutPort,UpdateSourceTrigger=PropertyChanged}"
+                        />
+                                                        </StackPanel>
+                                                        <Button Command="{Binding CreateCommand}"  HorizontalAlignment="Center" Margin="10" Content="Create"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </TabItem>
+                                            <TabItem>
+                                                <TabItem.Header>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <md:PackIcon Kind="DesktopClassic" VerticalAlignment="Center" />
+                                                        <Label>Локально</Label>
+                                                    </StackPanel>
+                                                </TabItem.Header>
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <Button Command="{Binding StartCommand}"  HorizontalAlignment="Center" Margin="10" Content="Start"/>
+                                                </StackPanel>
+                                            </TabItem>
+                                        </TabControl>
+                                    </Grid>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </md:Card.Style>
+        </md:Card>
     </Grid>
 </UserControl>

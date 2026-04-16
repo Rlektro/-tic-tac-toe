@@ -10,32 +10,20 @@
     <Grid Width="300">
         <materialDesign:Card>
             <TabControl
-materialDesign:ColorZoneAssist.Mode="PrimaryDark"
-Style="{StaticResource MaterialDesignFilledTabControl}"
-IsEnabled="{Binding IsEnabled,UpdateSourceTrigger=PropertyChanged}"
->
+            materialDesign:ColorZoneAssist.Mode="PrimaryDark"
+            Style="{StaticResource MaterialDesignFilledTabControl}"
+            >
                 <TabItem>
                     <TabItem.Header>
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon Kind="NintendoGameBoy" VerticalAlignment="Center"/>
-                            <Label>Резкльтат игры</Label>
+                            <Label>Результат игры</Label>
                         </StackPanel>
                     </TabItem.Header>
                     <Grid>
                         <StackPanel HorizontalAlignment="Center">
                             <StackPanel Orientation="Horizontal" Margin="5">
-                                <TextBlock VerticalAlignment="Center" Text="Игру выиграли: ">
-                                    <TextBlock.Style>
-                                        <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="TextBlock">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding IsDraw}" Value="True">
-                                                    <Setter Property="Text" Value="Игра закончилась ничьей"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
-                                <Label Content="{Binding WinnerSymbol,UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock VerticalAlignment="Center" Text="{Binding Text,UpdateSourceTrigger=PropertyChanged}"/>
                             </StackPanel>
                             <Button Command="{Binding ReturnToMenu}" HorizontalAlignment="Center" Margin="10" Content="Ok">
                             </Button>

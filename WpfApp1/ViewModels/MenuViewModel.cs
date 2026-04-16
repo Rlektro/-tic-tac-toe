@@ -1,7 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.Input;
+using MaterialDesignThemes.Wpf;
+using System.Threading;
 using WpfApp1.Helpers;
 using WpfApp1.Services;
 using WpfApp1.Services.Navigation;
+using WpfApp1.Services.Notification;
 
 namespace WpfApp1.ViewModels
 {
@@ -20,6 +23,7 @@ namespace WpfApp1.ViewModels
             {
                 isProcessing = value;
                 OnPropertyChanged(nameof(IsProcessing));
+                ConnectCommand.NotifyCanExecuteChanged();
             }
         }
 
@@ -34,6 +38,7 @@ namespace WpfApp1.ViewModels
             {
                 inPort = value;
                 OnPropertyChanged(nameof(InPort));
+                ConnectCommand.NotifyCanExecuteChanged();
             }
         }
 
@@ -64,18 +69,31 @@ namespace WpfApp1.ViewModels
             }
         }
         #endregion Props
-
+        
         private readonly GameService _gameService;
         private readonly INavigationService<MenuViewModel> _navigationService;
+        private readonly INotificationService _notificationService;
+        private CancellationTokenSource? _cancellationTokenSource;
+        public event Action<string>? Error;
+        public event Action<string>? Warning;
+        public LoadViewModel LoadViewModel { get; }
 
-        public MenuViewModel(INavigationService<MenuViewModel> navigationService, GameService gameService)
+        public MenuViewModel(INavigationService<MenuViewModel> navigationService, INotificationService notificationService, GameService gameService, LoadViewModel loadViewModel)
         {
             _navigationService = navigationService;
+            _notificationService = notificationService;
             _gameService = gameService;
             isProcessing = false;
             inPort = 49152;
             address = "";
             outPort = 49152;
+            LoadViewModel = loadViewModel;
+            LoadViewModel.Canceled += CancelAsync;
+        }
+
+        private void CancelAsync()
+        {
+            _cancellationTokenSource?.Cancel();
         }
 
         #region Commands
@@ -85,12 +103,26 @@ namespace WpfApp1.ViewModels
             {
                 return new AsyncRelayCommand(async () =>
                 {
-                    IsProcessing = true;
-
-                    await _gameService.JoinGameAsync(address, inPort);
-
-                    IsProcessing = false;
-                }, () => TcpHelper.IsValidPort(InPort));
+                    try
+                    {
+                        IsProcessing = true;
+                        _cancellationTokenSource = new CancellationTokenSource();
+                        var token = _cancellationTokenSource.Token; 
+                        LoadViewModel.Text = "Подключение...";
+                        await _gameService.JoinGameAsync(address, inPort, token);
+                        _navigationService.CloseDialog();
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        _notificationService.OnError("Подключение было отменено");
+                        IsProcessing = false;
+                    }
+                    catch (Exception ex)
+                    {
+                        _notificationService.OnError(ex.Message);
+                        IsProcessing = false;
+                    }
+                });
             }
         }
         public IAsyncRelayCommand CreateCommand
@@ -99,11 +131,27 @@ namespace WpfApp1.ViewModels
             {
                 return new AsyncRelayCommand(async () =>
                 {
-                    IsProcessing = true;
-                    await _gameService.CreateGameAsync(outPort);
+                    try
+                    {
+                        IsProcessing = true;
+                        _cancellationTokenSource = new CancellationTokenSource();
+                        var token = _cancellationTokenSource.Token;
+                        LoadViewModel.Text = "Создание игры...";
+                        await _gameService.CreateGameAsync(outPort, token);
+                        _navigationService.CloseDialog();
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        _notificationService.OnError("Игра была отменена");
+                        IsProcessing = false;
+                    }
+                    catch (Exception ex)
+                    {
+                        _notificationService.OnError(ex.Message);
+                        IsProcessing = false;
+                    }
 
-                    IsProcessing = false;
-                }, () => TcpHelper.IsValidPort(OutPort) && TcpHelper.IsValidIPv4(Address));
+                });
             }
         }
         public IAsyncRelayCommand StartCommand
@@ -112,10 +160,17 @@ namespace WpfApp1.ViewModels
             {
                 return new AsyncRelayCommand(async () =>
                 {
-                    await _gameService.StartLocalAsync();
-
-                    _navigationService.CloseDialog();
-                    //DrawerHost.OpenDrawerCommand.Execute(Dock.Top);
+                    try
+                    {
+                        IsProcessing = true;
+                        await _gameService.StartLocalAsync();
+                        _navigationService.CloseDialog();
+                    }
+                    catch(Exception ex)
+                    {
+                        _notificationService.OnError(ex.Message);
+                        IsProcessing = false;
+                    }
                 });
             }
         }

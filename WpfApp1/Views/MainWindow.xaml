@@ -30,14 +30,26 @@
             <Views:GameControl/>
         </DataTemplate>
     </Window.Resources>
-    <materialDesign:DialogHost
+    <Grid>
+        <materialDesign:DialogHost
+        Panel.ZIndex ="1"
         Style="{StaticResource MaterialDesignEmbeddedDialogHost}"
         IsOpen="{Binding IsOpenDialog,UpdateSourceTrigger=PropertyChanged}"
         CloseOnClickAway="False"
         DialogContent="{Binding CurrentViewModel}"
         >
-        <Grid>
-            <ContentControl Content="{Binding GameViewModel}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        </Grid>
-    </materialDesign:DialogHost>
+            <Grid>
+                <ContentControl Content="{Binding GameViewModel}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+        </materialDesign:DialogHost>
+        <materialDesign:Snackbar
+            MinWidth="100"
+            MaxWidth="500"
+            Width="Auto"
+          x:Name="SnackbarThree"
+            Panel.ZIndex ="2"
+           MessageQueue="{Binding MessageQueue,UpdateSourceTrigger=PropertyChanged}"
+          />
+    </Grid>
+    
 </mah:MetroWindow>
